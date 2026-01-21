@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Siddhi 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-pink: #d63384;
+      --soft-pink: #ffe6ef;
+      --dark-pink: #c2185b;
+      --overlay: rgba(255, 182, 193, 0.9);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(180deg, var(--soft-pink), #fff);
+      font-family: 'Playfair Display', serif;
+      color: #4a2c3a;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+      position: fixed;
+      top: -10vh;
+      font-size: 1.5rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5; /* Above background but below popup */
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) translateX(20px); opacity: 0; }
+    }
+
+    header { padding: 80px 20px 40px; position: relative; z-index: 1; }
+    header h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); color: var(--primary-pink); }
+
+    section { padding: 40px 20px; max-width: 900px; margin: auto; position: relative; z-index: 1; }
+    .section-title { font-size: 2.2rem; margin-bottom: 25px; color: var(--dark-pink); font-family: 'Pacifico', cursive; }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      line-height: 1.8;
+      font-size: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      aspect-ratio: 4/5;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+      background: #eee;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+    .photo:hover img { transform: scale(1.1); }
+    .caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--overlay);
+      font-family: 'Pacifico', cursive;
+      font-size: 1.1rem;
+      color: #5a0f2e;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      text-align: center;
+    }
+    .photo:hover .caption { opacity: 1; }
+
+    /* Entry Popup */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 44, 58, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    .popup-content { background: #fff; padding: 40px; border-radius: 30px; max-width: 350px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    .popup-content button {
+      padding: 12px 35px; border: none; border-radius: 50px;
+      background: var(--primary-pink); color: #fff; font-size: 1.8rem; cursor: pointer; margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    .popup-content button:active { transform: scale(0.9); }
+
+    footer { padding: 60px 20px; font-family: 'Pacifico', cursive; font-size: 1.5rem; color: var(--dark-pink); }
+    
+    #music-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      background: white; border: none; border-radius: 50%; width: 50px; height: 50px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer; font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" onclick="toggleMusic()">🎵</button>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <p style="font-size: 1.2rem; line-height: 1.5;">Meeting you wasn’t planned…<br>but loving you feels inevitable.</p>
+    <button onclick="startEverything()">💗</button>
+  </div>
+</div>
+
+<header>
+  <h1>For Siddhi 🎀</h1>
+  <p>Something soft, something forever</p>
+</header>
+
+<section>
+  <div class="section-title">Our Story</div>
+  <div class="card">
+    Siddhi, when we met vo paan wali dukkan pr — coincidentally tumhare shoes ke laces bhi vahi khul gaye the. Mai vaha baitha hua tha. <br><br>
+    Meeting you, seeing you IRL — that feeling was special. Gol gappe wali bakchodi, tumhari di hui bite na khana, momos wali nightmare, sutta ki vajah se haath na pakadna, aur vo boobies hug jo ab ritual ban gaya hai — those are some of the cutest memories of my life.
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Us 💗</div>
+  <div class="gallery">
+    <div class="photo">
+      <img src="photo1.jpg" alt="Siddhi 1">
+      <div class="caption">Best photo to mesmerise you and miss you 💗🫶🏻</div>
+    </div>
+    <div class="photo">
+      <img src="photo2.jpg" alt="Siddhi 2">
+      <div class="caption">First photo I saw on your insta and which I fall for 👅</div>
+    </div>
+    <div class="photo">
+      <img src="photo3.jpg" alt="Siddhi 3">
+      <div class="caption">You looked most adorable to me in this photo 😻</div>
+    </div>
+    <div class="photo">
+      <img src="photo4.jpg" alt="Siddhi 4">
+      <div class="caption">This photo is damnnnnnn those brown eyes 👀</div>
+    </div>
+    <div class="photo">
+      <img src="photo5.jpg" alt="Siddhi 5">
+      <div class="caption">"In annkhon mai bs tu jachti" sach hai my love 💕</div>
+    </div>
+    <div class="photo">
+      <img src="photo6.jpg" alt="Siddhi 6">
+      <div class="caption">Cuttuuuu lil minion lagri ho ji 😋</div>
+    </div>
+  </div>
+</section>
+
+<footer> — Your dumbo 🐘💗 </footer>
+
+<script>
+  const music = document.getElementById('bgMusic');
+
+  function startEverything() {
+    // Hide popup
+    document.getElementById('popup').style.display = 'none';
+    
+    // Start music
+    music.play().catch(e => console.log("Music ready"));
+    
+    // Start heart animation
+    setInterval(createHeart, 300);
+  }
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+    } else {
+      music.pause();
+    }
+  }
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    // Randomly choose between a few heart emojis
+    const hearts = ['💗', '💖', '💕', '🌸'];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+    
+    // Remove heart after animation finishes
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+</script>
+
+</body>
+</html>
